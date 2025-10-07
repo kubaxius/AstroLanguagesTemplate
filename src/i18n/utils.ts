@@ -1,0 +1,85 @@
+import type { GetStaticPathsResult } from 'astro';
+import { languages, defaultLang } from './settings';
+
+const allTranslations = import.meta.glob('./**/*.json', { eager: true });
+
+type TranslationFileInfo = {
+  path: String,
+  lang: keyof typeof languages
+}
+
+
+export function getLangFromUrl(url: URL) {
+  const [, lang] = url.pathname.split('/');
+  if (lang in languages) return lang as keyof typeof languages;
+  return defaultLang;
+}
+
+// Returns path without lang in it
+function getPathFromUrl(url: URL): String {
+  let path = url.pathname
+  // Remove "/" from start and end of the route.
+  path = path.replace(/^\/|\/$/g, '');
+  let lang: keyof typeof languages;
+
+  const parts = path.split("/");
+  
+  // Check if the route has language in it.
+  const firstPart = parts[0];
+  if (firstPart in languages) {
+    // Remove the lang from the route for JSON path.
+    parts.shift();
+    path = parts.join("/");
+  }
+
+  return path;
+
+}
+
+function getTranslation(path: String, lang: keyof typeof languages): Record<string, any>{
+  // Options: /en/index.json (if the path is empty), /en/{path}/index.json, /en/{path}.json
+  const candidates = [
+    path === '' ? `./${lang}/index.json` : `./${lang}/${path}.json`,
+    `./${lang}/${path}/index.json`,
+  ];
+
+  for (const key of candidates) {
+    const module = allTranslations[key];
+    if (module) return module;
+  }
+
+  throw new Error(`Translation not found for ${lang} at ${path}`);
+}
+
+
+export function getTranslationFromUrl(url: URL) {
+  
+  const path = getPathFromUrl(url);
+  const lang = getLangFromUrl(url);
+
+  try {
+    // Try to get the choosen language file.
+    return getTranslation(path, lang);
+  } catch (e) {
+    if (lang === defaultLang) {
+      // Already tried default language, throw error.
+      throw new Error(`No translation found for default language "${languages[defaultLang]}" at route "${lang}/${path}"`);
+    } else {
+      console.warn(
+        `No translation for ${lang}/${path}. Falling back to default language (${languages[defaultLang]}).`
+      );
+      // Try default language if it was not tried.
+      try {
+        return getTranslation(path, defaultLang);
+      } catch {
+        throw new Error(`No translation found for default language "${languages[defaultLang]}" at route "${lang}/${path}"`);
+      }
+    }
+  }
+}
+
+export function getStaticLanguagePaths(): GetStaticPathsResult {
+  return Object.keys(languages).map((lang) => ({
+    params: { lang: lang as keyof typeof languages },
+  }));
+}
