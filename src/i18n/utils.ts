@@ -92,3 +92,9 @@ export function getUITranslation(lang?: keyof typeof languages): Record<string, 
   if(!lang) lang = defaultLang;
   return getTranslation("ui", lang)
 }
+
+export function localizePath(lang: string, path: string) {
+  // Ensure proper slashes and remove any accidental doubles.
+  const cleanPath = path.replace(/^\/+|\/+$/g, '');
+  return `/${lang}/${cleanPath}`;
+}

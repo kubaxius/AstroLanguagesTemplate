@@ -1,12 +1,12 @@
 ---
-import { getUITranslation } from "@i18n/utils";
+import { getUITranslation, localizePath } from "@i18n/utils";
 
 const { lang } = Astro.props;
 const t = getUITranslation(lang);
 ---
 
 <ul>
-  <li>{t.nav.home}</li>
-  <li>{t.nav.about}</li>
-  <li>{t.nav.contact}</li>
+  <li><a href={localizePath(lang, "nesting/test")}>{t.nav.home}</a></li>
+  <li><a href={localizePath(lang, "nesting/test")}>{t.nav.about}</a></li>
+  <li><a href={localizePath(lang, "nesting/test")}>{t.nav.contact}</a></li>
 </ul>
