@@ -1,0 +1,10 @@
+{
+  "page-data": {
+    "title": "Languages Template"
+  },
+  "greeting": {
+    "title": "Hello there!",
+    "text": "This is just a template with a simple multi-language support.",
+    "greeting": "Hello, {{name}}!"
+  }
+}
