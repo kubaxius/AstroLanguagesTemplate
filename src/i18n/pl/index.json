@@ -4,7 +4,6 @@
   },
   "greeting": {
     "title": "Dzieńdoberek!",
-    "text": "To jest templatka z wbudowanym prostym wsparciem językowym.",
-    "greeting": "Cześć, {{name}}!"
+    "text": "To jest templatka z wbudowanym prostym wsparciem językowym."
   }
 }
