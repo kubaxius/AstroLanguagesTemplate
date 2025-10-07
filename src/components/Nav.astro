@@ -1,0 +1,12 @@
+---
+import { getUITranslation } from "@i18n/utils";
+
+const { lang } = Astro.props;
+const t = getUITranslation(lang);
+---
+
+<ul>
+  <li>{t.nav.home}</li>
+  <li>{t.nav.about}</li>
+  <li>{t.nav.contact}</li>
+</ul>
