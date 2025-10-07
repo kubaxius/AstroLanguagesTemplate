@@ -94,6 +94,15 @@ export function getUITranslation(lang?: keyof typeof languages): Record<string, 
 
 export function localizePath(lang: string, path: string) {
   // Ensure proper slashes and remove any accidental doubles.
-  const cleanPath = path.replace(/^\/+|\/+$/g, '');
+  let cleanPath = path.replace(/^\/+|\/+$/g, '');
+  const parts = cleanPath.split("/");
+  
+  // Check if the route has language in it.
+  const firstPart = parts[0];
+  if (firstPart in languages) {
+    // Remove the lang from the route for JSON path.
+    parts.shift();
+    cleanPath = parts.join("/");
+  }
   return `/${lang}/${cleanPath}`;
 }
