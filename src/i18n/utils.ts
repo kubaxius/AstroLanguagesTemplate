@@ -8,13 +8,6 @@ type TranslationFileInfo = {
   lang: keyof typeof languages
 }
 
-
-export function getLangFromUrl(url: URL) {
-  const [, lang] = url.pathname.split('/');
-  if (lang in languages) return lang as keyof typeof languages;
-  return defaultLang;
-}
-
 // Returns path without lang in it
 function getPathFromUrl(url: URL): String {
   let path = url.pathname
@@ -72,6 +65,12 @@ function getTranslation(path: String, lang: keyof typeof languages): Record<stri
   }
 }
 
+
+export function getLangFromUrl(url: URL) {
+  const [, lang] = url.pathname.split('/');
+  if (lang in languages) return lang as keyof typeof languages;
+  return defaultLang;
+}
 
 export function getTranslationFromUrl(url: URL) {
   
