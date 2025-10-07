@@ -1,0 +1,14 @@
+---
+import { getUITranslation, localizePath } from "@i18n/utils";
+import { languages } from "@i18n/settings";
+const t = getUITranslation();
+---
+
+<ul>
+  <li>
+    <a href={localizePath("pl", Astro.url.pathname)}>{languages["pl"]}</a>
+  </li>
+  <li>
+    <a href={localizePath("en", Astro.url.pathname)}>{languages["en"]}</a>
+  </li>
+</ul>
