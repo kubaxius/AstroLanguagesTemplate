@@ -1,7 +1,7 @@
 ---
-import { getUITranslation, localizePath } from "@i18n/utils";
+import { getLangFromUrl, getUITranslation, localizePath } from "@i18n/utils";
 
-const { lang } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
 const t = getUITranslation(lang);
 ---
 
