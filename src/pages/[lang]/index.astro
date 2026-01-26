@@ -7,10 +7,14 @@ import {
 } from "@i18n/utils";
 import Nav from "@components/Nav.astro";
 
+// Setup routing, so that astro can translate your file structure into a website
 export const getStaticPaths = () => {
   return getStaticLanguagePaths();
 };
+
+// Translation data
 const t = await getTranslationFromUrl(Astro.url);
+
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
